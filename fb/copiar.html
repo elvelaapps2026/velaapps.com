@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Copiar</title>
+<body style="font:18px system-ui;padding:16px">
+<button id="b" style="font-size:22px;padding:18px 28px">Copiar imagen</button> <span id="s"></span>
+<div><img id="i" style="max-width:220px;margin-top:10px"></div>
+<script>
+const f=new URLSearchParams(location.search).get('f');document.getElementById('i').src='p/'+f+'.jpg';
+document.getElementById('b').onclick=async()=>{const s=document.getElementById('s');try{
+ const png=new Promise(async res=>{const im=new Image();im.src='p/'+f+'.jpg';await im.decode();const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);c.toBlob(res,'image/png')});
+ await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);s.textContent='copiada '+f}catch(e){s.textContent='ERROR '+e}};
+</script>
