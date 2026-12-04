@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Enviar</title>
+<body style="font:16px system-ui;padding:20px">Enviando imágenes a Business Suite…<pre id="l"></pre>
+<script>
+(async()=>{const q=new URLSearchParams(location.search);const files=(q.get('f')||'').split(',').filter(Boolean);const l=document.getElementById('l');
+ if(!window.opener){l.textContent='Sin ventana de origen';return}
+ for(const f of files){try{const r=await fetch('p/'+f+'.jpg');const b=await r.blob();window.opener.postMessage({fbimg:f,blob:b},'https://business.facebook.com');l.textContent+=f+' ok\n'}catch(e){l.textContent+=f+' ERROR '+e+'\n'}}
+ window.opener.postMessage({fbimgDone:files.length},'https://business.facebook.com');setTimeout(()=>window.close(),800)})();
+</script>
