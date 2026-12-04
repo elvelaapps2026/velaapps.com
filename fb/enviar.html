@@ -3,6 +3,7 @@
 <script>
 (async()=>{const q=new URLSearchParams(location.search);const files=(q.get('f')||'').split(',').filter(Boolean);const l=document.getElementById('l');
  const tgt=window.opener||(window.parent!==window?window.parent:null);if(!tgt){l.textContent='Sin ventana de origen';return}
+ if(q.get('c')){try{const r=await fetch('c.json?t='+Date.now());tgt.postMessage({fbcap:await r.json()},'https://business.facebook.com')}catch(e){}}
  for(const f of files){try{const r=await fetch('p/'+f+'.jpg');const b=await r.blob();tgt.postMessage({fbimg:f,blob:b},'https://business.facebook.com');l.textContent+=f+' ok\n'}catch(e){l.textContent+=f+' ERROR '+e+'\n'}}
  tgt.postMessage({fbimgDone:files.length},'https://business.facebook.com');setTimeout(()=>window.close(),800)})();
 </script>
